@@ -121,6 +121,11 @@ struct BeanEditorView: View {
     @State private var photo: Data?
     @State private var showAdvice = false
     @State private var loaded = false
+    @FocusState private var roasterFocused: Bool
+    @Query private var allBeans: [Bean]
+
+    /// The roasters of all beans so far, for the dropdown and the suggestions while typing.
+    private var knownRoasters: [String] { RoasterSuggestions.all(allBeans.map(\.roaster)) }
 
     init(bean: Bean?, onCreate: ((Bean) -> Void)? = nil) {
         self.bean = bean
@@ -142,7 +147,32 @@ struct BeanEditorView: View {
             }
             Section("Coffee") {
                 TextField("Name (e.g. Ethiopia Guji)", text: $name)
-                TextField("Roaster", text: $roaster)
+                HStack {
+                    TextField("Roaster", text: $roaster)
+                        .focused($roasterFocused)
+                        .accessibilityIdentifier("bean.roaster")
+                    if !knownRoasters.isEmpty {
+                        Menu {
+                            ForEach(knownRoasters, id: \.self) { name in
+                                Button(name) { roaster = name; roasterFocused = false }
+                            }
+                        } label: {
+                            Image(systemName: "chevron.down.circle")
+                        }
+                        .accessibilityLabel("Roasters")
+                    }
+                }
+                if roasterFocused {
+                    ForEach(RoasterSuggestions.matching(knownRoasters, query: roaster), id: \.self) { name in
+                        Button {
+                            roaster = name
+                            roasterFocused = false
+                        } label: {
+                            Label(name, systemImage: "arrow.up.left")
+                        }
+                        .font(.subheadline)
+                    }
+                }
                 TextField("Origin", text: $origin)
                 TextField("Varietal", text: $varietal)
                 Picker("Process", selection: $process) {

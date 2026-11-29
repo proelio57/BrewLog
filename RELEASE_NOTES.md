@@ -3,7 +3,10 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• The app page in AltStore describes the app as it is now (pour-over and espresso, scales, machines, journal), and "What's New" shows only the iOS changes
+• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type
 
-Android & Web
+Android
+• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type
+
+Web
 • No changes in this release
