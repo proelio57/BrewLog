@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.18.0",
+          "buildVersion": "170",
+          "date": "2026-11-29T12:11:05Z",
+          "localizedDescription": "• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.18.0/BrewLog.ipa",
+          "size": 13062700,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.17.2",
           "buildVersion": "168",
           "date": "2026-11-25T17:06:57Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.11.0/BrewLog.ipa",
           "size": 12863906,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.10.0",
-          "buildVersion": "135",
-          "date": "2026-11-19T16:03:32Z",
-          "localizedDescription": "iOS\n• The power button shows the smart plug's state: On while the plug is on (also in standby), Off once it's off\n• Fixed: the power button stayed on \"Starting\" when the smart plug's shortcut didn't run\n\nAndroid\n• No changes in this release\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.10.0/BrewLog.ipa",
-          "size": 12861142,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.17.2",
-      "versionDate": "2026-11-25T17:06:57Z",
-      "versionDescription": "• The app page in AltStore describes the app as it is now (pour-over and espresso, scales, machines, journal), and \"What's New\" shows only the iOS changes",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.17.2/BrewLog.ipa",
-      "size": 13040957
+      "version": "2.18.0",
+      "versionDate": "2026-11-29T12:11:05Z",
+      "versionDescription": "• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.18.0/BrewLog.ipa",
+      "size": 13062700
     }
   ],
   "news": []
