@@ -2,6 +2,10 @@
 
 package com.brewlog.app.ui.screens
 
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material.icons.filled.ArrowDropDown
+import com.brewlog.app.domain.RoasterSuggestions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -198,7 +202,7 @@ fun BeanEditorScreen(nav: NavHostController, beanId: String) {
                 Spacer(Modifier.height(8.dp))
                 BrewCard {
                     OutlinedTextField(name, { name = it.take(80) }, label = { Text("Name (e.g. Ethiopia Guji)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(roaster, { roaster = it.take(80) }, label = { Text("Roaster") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    RoasterField(roaster, RoasterSuggestions.all(data.beans.map { it.roaster })) { roaster = it.take(80) }
                     OutlinedTextField(origin, { origin = it.take(80) }, label = { Text("Origin") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(varietal, { varietal = it.take(80) }, label = { Text("Varietal") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(10.dp))
@@ -404,5 +408,33 @@ private fun BeanPhotoCard(
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Text("Scan label reads name, origin, process, varietal, roast date and weight from the bag. The text is recognized on this phone, nothing is uploaded.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+
+/** The roaster: a dropdown of the roasters of your beans so far, filtered by what you type. */
+@Composable
+private fun RoasterField(value: String, known: List<String>, onChange: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val suggestions = if (expanded) RoasterSuggestions.matching(known, value, limit = 20) else emptyList()
+    Box {
+        OutlinedTextField(
+            value, { onChange(it); expanded = true }, label = { Text("Roaster") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            trailingIcon = if (known.isEmpty()) null else ({
+                IconButton(onClick = { expanded = !expanded }) {
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = "Roasters")
+                }
+            }),
+        )
+        DropdownMenu(
+            expanded = suggestions.isNotEmpty(),
+            onDismissRequest = { expanded = false },
+            properties = androidx.compose.ui.window.PopupProperties(focusable = false),
+        ) {
+            suggestions.forEach { name ->
+                DropdownMenuItem(text = { Text(name) }, onClick = { onChange(name); expanded = false })
+            }
+        }
     }
 }
