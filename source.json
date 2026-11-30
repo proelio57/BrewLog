@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.19.0",
+          "buildVersion": "173",
+          "date": "2026-11-30T08:24:29Z",
+          "localizedDescription": "• New recipe \"DAK Coffee\" (16.5 g, 250 g at 92 °C, four pours)\n• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.19.0/BrewLog.ipa",
+          "size": 13062874,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.18.0",
           "buildVersion": "170",
           "date": "2026-11-29T12:11:05Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.12.1/BrewLog.ipa",
           "size": 12864162,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.11.0",
-          "buildVersion": "139",
-          "date": "2026-11-20T12:25:56Z",
-          "localizedDescription": "iOS\n• After rinsing: \"Pour in 15 g of beans\" straight into the brewer on the tared scale; Ready tares again for the pour\n• \"Brew this\" on a recipe goes straight to the brew screen\n\nAndroid\n• After rinsing: \"Pour in 15 g of beans\" straight into the brewer on the tared scale; Ready tares again for the pour\n• \"Brew this\" on a recipe goes straight to the brew screen\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.11.0/BrewLog.ipa",
-          "size": 12863906,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.18.0",
-      "versionDate": "2026-11-29T12:11:05Z",
-      "versionDescription": "• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.18.0/BrewLog.ipa",
-      "size": 13062700
+      "version": "2.19.0",
+      "versionDate": "2026-11-30T08:24:29Z",
+      "versionDescription": "• New recipe \"DAK Coffee\" (16.5 g, 250 g at 92 °C, four pours)\n• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.19.0/BrewLog.ipa",
+      "size": 13062874
     }
   ],
   "news": []
