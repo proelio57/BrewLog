@@ -73,7 +73,7 @@ struct EquipmentPreset: Identifiable, Hashable {
         grinder("1Zpresso K-Ultra", .numbers, step: 0.1, adjust: 0.2,
                 notes: "Read the dial as rotation.number, e.g. 7.5.", start: 7.5),
         grinder("1Zpresso ZP6 Special", .numbers, step: 0.1, adjust: 0.2,
-                notes: "Read the dial as rotation.number, e.g. 4.5.", start: 4.5),
+                notes: "Read the dial as rotation.number, e.g. 5.5.", start: 5.5),
         grinder("1Zpresso J-Max", .clicks, step: 1, adjust: 5,
                 notes: "Very fine steps, so adjust in bigger jumps for filter.", start: 30),
         grinder("Timemore C3", .clicks, step: 1, adjust: 1, range: "about 14–20 clicks", start: 16),

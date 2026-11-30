@@ -21,3 +21,16 @@ final class RoasterSuggestionsTests: XCTestCase {
         XCTAssertEqual(RoasterSuggestions.matching(["A", "B"], query: " "), ["A", "B"])
     }
 }
+
+final class GearMigrationsTests: XCTestCase {
+    func testZP6NamesAreRecognised() {
+        XCTAssertTrue(GearMigrations.isZP6("1Zpresso ZP6 Special"))
+        XCTAssertTrue(GearMigrations.isZP6("Zpresso zp 6"))
+        XCTAssertFalse(GearMigrations.isZP6("1Zpresso J-Max"))
+    }
+
+    func testTheZP6PresetStartsAt5point5() {
+        let preset = EquipmentPreset.grinders.first { $0.name == "1Zpresso ZP6 Special" }
+        XCTAssertEqual(preset?.grinder?.defaultGrind, 5.5)
+    }
+}

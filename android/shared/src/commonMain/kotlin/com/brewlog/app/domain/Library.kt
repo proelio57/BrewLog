@@ -75,7 +75,7 @@ data class EquipmentPreset(
         val grinders: List<EquipmentPreset> = listOf(
             grinder("Comandante C40", GrindUnit.CLICKS, 1.0, 2.0, "20–30 clicks", "Clicks counted from fully closed. About 30 µm per click.", defaultGrind = 24.0),
             grinder("1Zpresso K-Ultra", GrindUnit.NUMBERS, 0.1, 0.2, notes = "Read the dial as rotation.number, e.g. 7.5.", defaultGrind = 7.5),
-            grinder("1Zpresso ZP6 Special", GrindUnit.NUMBERS, 0.1, 0.2, notes = "Read the dial as rotation.number, e.g. 4.5.", defaultGrind = 4.5),
+            grinder("1Zpresso ZP6 Special", GrindUnit.NUMBERS, 0.1, 0.2, notes = "Read the dial as rotation.number, e.g. 5.5.", defaultGrind = 5.5),
             grinder("1Zpresso J-Max", GrindUnit.CLICKS, 1.0, 5.0, notes = "Very fine steps, so adjust in bigger jumps for filter.", defaultGrind = 30.0),
             grinder("Timemore C3", GrindUnit.CLICKS, 1.0, 1.0, "about 14–20 clicks", defaultGrind = 16.0),
             grinder("Kingrinder K6", GrindUnit.CLICKS, 1.0, 5.0, notes = "Fine steps, so adjust in bigger jumps for filter.", defaultGrind = 90.0),

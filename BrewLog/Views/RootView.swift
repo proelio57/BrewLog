@@ -62,6 +62,7 @@ struct RootView: View {
             // Unit tests run inside the app: don't touch Bluetooth or show onboarding.
             guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
             restoreCustomRecipe()
+            GearMigrations.apply(context: context)
             BrewLiveActivity.endAll()
             ScaleManager.shared.start()
             MachineManager.shared.start()
