@@ -13,6 +13,8 @@ final class RecipeFeed {
     private(set) var lastSync: Date?
     private(set) var lastError: String?
     private(set) var isSyncing = false
+    /// What the last check found ("No new recipes", "1 new recipe found: DAK Coffee"); nil before the first check.
+    private(set) var lastResult: String?
 
     @ObservationIgnored private let bundled: [Recipe]
     @ObservationIgnored private let cacheURL: URL
@@ -57,6 +59,21 @@ final class RecipeFeed {
         return bundled.map { remoteByID[$0.id] ?? $0 } + added
     }
 
+    /// "No new recipes", "1 new recipe found: DAK Coffee", "2 new recipes found: A, B", plus how many changed.
+    static func checkSummary(before: [Recipe], after: [Recipe]) -> String {
+        let old = Dictionary(before.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let added = after.filter { old[$0.id] == nil }
+        let updated = after.filter { recipe in old[recipe.id].map { $0 != recipe } ?? false }.count
+        var text: String
+        switch added.count {
+        case 0: text = "No new recipes"
+        case 1: text = "1 new recipe found: \(added[0].name)"
+        default: text = "\(added.count) new recipes found: " + added.map(\.name).joined(separator: ", ")
+        }
+        if updated > 0 { text += updated == 1 ? " · 1 recipe updated" : " · \(updated) recipes updated" }
+        return text
+    }
+
     /// Downloads the list if the last check is older than `checkInterval` (or `force`).
     @MainActor
     func syncIfNeeded(force: Bool = false) async {
@@ -73,7 +90,9 @@ final class RecipeFeed {
             let remote = try RecipeFile.decode(data)
             try? FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? RecipeFile.encode(remote).write(to: cacheURL, options: .atomic)
-            presets = Self.merge(bundled: bundled, remote: remote)
+            let merged = Self.merge(bundled: bundled, remote: remote)
+            lastResult = Self.checkSummary(before: presets, after: merged)
+            presets = merged
             lastError = nil
             lastSync = Date()
             UserDefaults.standard.set(lastSync, forKey: Self.lastSyncKey)

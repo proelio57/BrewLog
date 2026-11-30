@@ -359,6 +359,22 @@ private fun Readouts(
                 val shown = if (snapshot.phase == BrewPhase.PREPARING || snapshot.phase == BrewPhase.DOSING || snapshot.phase == BrewPhase.RINSING) snapshot.weight else maxOf(snapshot.weight, 0.0)
                 Text(shown.scaleReadout(), fontSize = fontSize, fontWeight = FontWeight.SemiBold, style = tabular, maxLines = 1)
                 Text("${fmt1(maxOf(snapshot.flowRate, 0.0))} g/s", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // Before the brew: a small bar towards the bean dose, for weighing the coffee on the way.
+                val beforeBrew = snapshot.phase == BrewPhase.RINSING || snapshot.phase == BrewPhase.PREPARING || snapshot.phase == BrewPhase.DOSING
+                if (beforeBrew && recipe.dose > 0) {
+                    val onTarget = com.brewlog.app.brewing.BeanDosing.status(snapshot.weight, recipe.dose) ==
+                        com.brewlog.app.brewing.BeanDosing.Status.ON_TARGET
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                        androidx.compose.material3.LinearProgressIndicator(
+                            progress = { (snapshot.weight / recipe.dose).toFloat().coerceIn(0f, 1f) },
+                            modifier = Modifier.width(44.dp),
+                            color = if (onTarget) GoodGreen else MaterialTheme.colorScheme.primary,
+                        )
+                        Spacer(Modifier.width(5.dp))
+                        Text("/ ${recipe.dose.grams1()}", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             } else {
                 Text(snapshot.activeTarget?.let { "→${it.toInt()}" } ?: "–", fontSize = fontSize, fontWeight = FontWeight.SemiBold, style = tabular)
                 Text("no scale", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -34,6 +34,10 @@ class RecipeFeed(
     private val _isSyncing = MutableStateFlow(false)
     val isSyncing: StateFlow<Boolean> = _isSyncing.asStateFlow()
 
+    /** What the last check found ("No new recipes", "1 new recipe found: DAK Coffee"); null before the first. */
+    private val _lastResult = MutableStateFlow<String?>(null)
+    val lastResult: StateFlow<String?> = _lastResult.asStateFlow()
+
     private val _lastError = MutableStateFlow<String?>(null)
     val lastError: StateFlow<String?> = _lastError.asStateFlow()
 
@@ -72,7 +76,9 @@ class RecipeFeed(
                 try {
                     cacheFile.writeText(RecipeFile.encode(remote))
                 } catch (_: Exception) {}
-                _presets.value = merge(bundledRecipes, remote)
+                val merged = merge(bundledRecipes, remote)
+                _lastResult.value = checkSummary(_presets.value, merged)
+                _presets.value = merged
                 lastSync = System.currentTimeMillis()
                 _lastError.value = null
             } catch (e: Exception) {
@@ -107,6 +113,20 @@ class RecipeFeed(
     }
 
     companion object {
+        /** "No new recipes", "1 new recipe found: DAK Coffee", "2 new recipes found: A, B", plus how many changed. */
+        fun checkSummary(before: List<Recipe>, after: List<Recipe>): String {
+            val old = before.associateBy { it.id }
+            val added = after.filter { it.id !in old }
+            val updated = after.count { r -> old[r.id]?.let { it != r } ?: false }
+            var text = when (added.size) {
+                0 -> "No new recipes"
+                1 -> "1 new recipe found: ${added[0].name}"
+                else -> "${added.size} new recipes found: " + added.joinToString(", ") { it.name }
+            }
+            if (updated > 0) text += if (updated == 1) " · 1 recipe updated" else " · $updated recipes updated"
+            return text
+        }
+
         const val CHECK_INTERVAL_MS = 6L * 3600L * 1000L // 6 hours
         const val MAX_DOWNLOAD_SIZE = 1024 * 1024 // 1 MB
         const val DEFAULT_FEED_URL = "https://raw.githubusercontent.com/proelio57/BrewLog/sidestore/recipes.json"

@@ -231,6 +231,21 @@ struct BrewSessionView: View {
                         .foregroundStyle(AccentChoice.flowColor)
                         .monospacedDigit()
                         .contentTransition(.numericText())
+                    // Before the brew: a small bar towards the bean dose, for weighing the coffee on the way.
+                    if [.rinsing, .preparing, .dosing].contains(session.phase), session.plannedDose > 0 {
+                        HStack(spacing: 5) {
+                            ProgressView(value: min(max(session.weight / session.plannedDose, 0), 1))
+                                .frame(width: 44)
+                                .tint(session.doseStatus == .onTarget ? .green : .accentColor)
+                            Text("/ \(session.plannedDose.grams1)")
+                                .font(.caption2)
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.top, 2)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Beans: \(session.weight.grams1) of \(session.plannedDose.grams1)")
+                    }
                 } else {
                     Text(session.activeTarget.map { "→\(Int($0))" } ?? "–")
                         .font(.system(size: 54, weight: .semibold, design: .rounded))

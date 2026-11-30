@@ -615,6 +615,19 @@ fun SettingsScreen(nav: NavHostController) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (settings.onlineRecipes) {
+                        val syncing by container.recipeFeed.isSyncing.collectAsStateWithLifecycle()
+                        val result by container.recipeFeed.lastResult.collectAsStateWithLifecycle()
+                        val error by container.recipeFeed.lastError.collectAsStateWithLifecycle()
+                        TextButton(onClick = { container.recipeFeed.syncIfNeeded(force = true) }, enabled = !syncing) {
+                            Text(if (syncing) "Checking…" else "Check now")
+                        }
+                        (error ?: result.takeIf { !syncing })?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall,
+                                color = if (error == null && !it.startsWith("No new")) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
             }
             item {
