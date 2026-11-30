@@ -1,5 +1,57 @@
 [
   {
+    "id": "dak-coffee-filter",
+    "name": "DAK Coffee",
+    "author": "DAK Coffee Roasters",
+    "method": "v60",
+    "summary": "DAK's filter recipe: 16.5 g, 250 g of water at 92 °C, four pours, 2:00–2:30.",
+    "tasteNotes": "From the roaster's recipe. Two medium pours, then two very slow ones that keep the bed open, for a sweet and clear cup.",
+    "taste": {
+      "acidity": 3,
+      "sweetness": 4,
+      "body": 3,
+      "clarity": 4
+    },
+    "dose": 16.5,
+    "water": 250,
+    "temperature": 92,
+    "grind": "Medium-fine (roughly 600–750 µm)",
+    "targetTime": 135,
+    "flowMin": 3,
+    "flowMax": 8,
+    "steps": [
+      {
+        "kind": "bloom",
+        "time": 0,
+        "target": 50,
+        "note": "Pour to 50 g, medium (about 8 g/s)."
+      },
+      {
+        "kind": "pour",
+        "time": 30,
+        "target": 120,
+        "note": "Pour to 120 g, medium (about 8 g/s)."
+      },
+      {
+        "kind": "pour",
+        "time": 60,
+        "target": 190,
+        "note": "Pour to 190 g, very slowly (about 3 g/s)."
+      },
+      {
+        "kind": "pour",
+        "time": 90,
+        "target": 250,
+        "note": "Pour to 250 g, very slowly (about 3 g/s). Let it draw down."
+      }
+    ],
+    "tips": [
+      "The weights are the total water added; start the timer with the first pour.",
+      "Pouring very slowly keeps the bed open.",
+      "Total time 2:00–2:30: faster, grind finer; slower, grind coarser."
+    ]
+  },
+  {
     "id": "hoffmann-ultimate-v60",
     "name": "Ultimate V60",
     "author": "James Hoffmann",
