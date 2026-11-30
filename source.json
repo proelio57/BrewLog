@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.20.0",
+          "buildVersion": "177",
+          "date": "2026-11-30T09:17:30Z",
+          "localizedDescription": "• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose\n• Recipes → Check now says what it found: \"No new recipes\" or \"1 new recipe found: DAK Coffee\" (and how many recipes were updated)",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.20.0/BrewLog.ipa",
+          "size": 13076922,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.19.0",
           "buildVersion": "173",
           "date": "2026-11-30T08:24:29Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.13.0/BrewLog.ipa",
           "size": 12892275,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.12.1",
-          "buildVersion": "143",
-          "date": "2026-11-23T09:31:25Z",
-          "localizedDescription": "• Give the After THREE recipe a grind size the Android test can read",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.12.1/BrewLog.ipa",
-          "size": 12864162,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.19.0",
-      "versionDate": "2026-11-30T08:24:29Z",
-      "versionDescription": "• New recipe \"DAK Coffee\" (16.5 g, 250 g at 92 °C, four pours)\n• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.19.0/BrewLog.ipa",
-      "size": 13062874
+      "version": "2.20.0",
+      "versionDate": "2026-11-30T09:17:30Z",
+      "versionDescription": "• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose\n• Recipes → Check now says what it found: \"No new recipes\" or \"1 new recipe found: DAK Coffee\" (and how many recipes were updated)",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.20.0/BrewLog.ipa",
+      "size": 13076922
     }
   ],
   "news": []
