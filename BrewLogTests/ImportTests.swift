@@ -232,6 +232,17 @@ final class ImportTests: XCTestCase {
         XCTAssertEqual(RecipeFeed.merge(bundled: [a, b], remote: []).map(\.name), ["A", "B"])
     }
 
+    func testCheckNowSaysWhatItFound() {
+        var a = RecipeLibrary.blankRecipe(); a.id = "a"; a.name = "A"
+        var dak = RecipeLibrary.blankRecipe(); dak.id = "dak"; dak.name = "DAK Coffee"
+        var other = RecipeLibrary.blankRecipe(); other.id = "x"; other.name = "X"
+        var newA = a; newA.name = "A v2"
+        XCTAssertEqual(RecipeFeed.checkSummary(before: [a], after: [a]), "No new recipes")
+        XCTAssertEqual(RecipeFeed.checkSummary(before: [a], after: [a, dak]), "1 new recipe found: DAK Coffee")
+        XCTAssertEqual(RecipeFeed.checkSummary(before: [a], after: [newA, dak, other]),
+                       "2 new recipes found: DAK Coffee, X · 1 recipe updated")
+    }
+
     // MARK: Beanconqueror
 
     static let backupJSON = """

@@ -3,13 +3,10 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
-• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added
+• Recipes → Check now says what it found: "No new recipes" or "1 new recipe found: DAK Coffee" (and how many recipes were updated)
 
 Android
-• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
-• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added
+• Settings → Online recipe updates has a Check now button that says what it found: "No new recipes" or "1 new recipe found: DAK Coffee"
 
 Web
-• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
-• 1Zpresso ZP6 Special: a newly added ZP6 starts at 5.5 (was 4.5)
+• No changes in this release

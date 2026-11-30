@@ -583,6 +583,10 @@ struct SettingsDataView: View {
                         .disabled(feed.isSyncing)
                         if let error = feed.lastError {
                             Text(error).font(.caption).foregroundStyle(.secondary)
+                        } else if let result = feed.lastResult, !feed.isSyncing {
+                            Label(result, systemImage: result.hasPrefix("No new") ? "checkmark.circle" : "sparkles")
+                                .font(.subheadline)
+                                .foregroundStyle(result.hasPrefix("No new") ? Color.secondary : Color.accentColor)
                         }
                     }
                 } header: {
