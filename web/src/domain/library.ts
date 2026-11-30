@@ -51,7 +51,7 @@ const grinder = (name: string, unit: GrindUnit, step: number, adjust: number, ra
 export const GRINDER_PRESETS: EquipmentPreset[] = [
   grinder('Comandante C40', 'clicks', 1, 2, '20–30 clicks', 'Clicks counted from fully closed. About 30 µm per click.', 24),
   grinder('1Zpresso K-Ultra', 'numbers', 0.1, 0.2, '', 'Read the dial as rotation.number, e.g. 7.5.', 7.5),
-  grinder('1Zpresso ZP6 Special', 'numbers', 0.1, 0.2, '', 'Read the dial as rotation.number, e.g. 4.5.', 4.5),
+  grinder('1Zpresso ZP6 Special', 'numbers', 0.1, 0.2, '', 'Read the dial as rotation.number, e.g. 5.5.', 5.5),
   grinder('1Zpresso J-Max', 'clicks', 1, 5, '', 'Very fine steps, so adjust in bigger jumps for filter.', 120),
   grinder('Timemore C3', 'clicks', 1, 1, 'about 14–20 clicks', '', 16),
   grinder('Kingrinder K6', 'clicks', 1, 5, '', 'Fine steps, so adjust in bigger jumps for filter.', 90),

@@ -1,5 +1,6 @@
 package com.brewlog.app
 
+import com.brewlog.app.domain.EquipmentType
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
@@ -71,6 +72,21 @@ class AppContainer(context: Context) {
     )
     val presets: List<Recipe> get() = recipeFeed.presets.value
     val repository = BrewRepository(context.filesDir, scope)
+    init {
+        // One-time: the 1Zpresso ZP6 Special's filter starting point is 5.5 now (was 4.5). A grinder that still has
+        // the old preset value gets the new one; one changed by hand stays.
+        if (!prefs.getBoolean("migration.zp6Start55", false)) {
+            repository.update { d ->
+                d.copy(equipment = d.equipment.map { e ->
+                    val zp6 = e.name.lowercase().replace(" ", "").contains("zp6")
+                    if (e.type == EquipmentType.GRINDER && zp6 && e.grinder.defaultGrind == 4.5) {
+                        e.copy(grinder = e.grinder.copy(defaultGrind = 5.5))
+                    } else e
+                })
+            }
+            prefs.edit().putBoolean("migration.zp6Start55", true).apply()
+        }
+    }
     val scale = ScaleManager(context.applicationContext, prefs, scope)
     val pressure = com.brewlog.app.scale.PressureManager(context.applicationContext, prefs, scope)
     val secrets = com.brewlog.app.sync.SecretStore(prefs)

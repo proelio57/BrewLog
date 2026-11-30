@@ -3,10 +3,13 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type
+• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
+• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added
 
 Android
-• New beans: the Roaster field offers the roasters you already have, as a dropdown, and filters them as you type
+• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
+• 1Zpresso ZP6 Special: the filter starting point is 5.5 (was 4.5), also for a ZP6 you already added
 
 Web
-• No changes in this release
+• New recipe "DAK Coffee" (16.5 g, 250 g at 92 °C, four pours)
+• 1Zpresso ZP6 Special: a newly added ZP6 starts at 5.5 (was 4.5)
