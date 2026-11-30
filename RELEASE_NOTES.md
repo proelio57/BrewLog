@@ -8,6 +8,7 @@ iOS
 
 Android
 • Settings → Online recipe updates has a Check now button that says what it found: "No new recipes" or "1 new recipe found: DAK Coffee"
+• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose
 
 Web
 • No changes in this release
