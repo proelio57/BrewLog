@@ -4,6 +4,7 @@
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
 • Recipes → Check now says what it found: "No new recipes" or "1 new recipe found: DAK Coffee" (and how many recipes were updated)
+• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose
 
 Android
 • Settings → Online recipe updates has a Check now button that says what it found: "No new recipes" or "1 new recipe found: DAK Coffee"
