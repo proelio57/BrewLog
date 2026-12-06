@@ -384,24 +384,57 @@ final class MachineManager {
         }
     }
 
-    /// Selects a profile on the machine; `completion` gets whether the machine accepted it.
-    func selectProfile(_ id: String, completion: @escaping (Bool) -> Void) {
+    /// Selects a profile on the machine; `completion` gets whether the machine accepted it. GaggiMate doesn't always
+    /// answer the select request (it switches all the same), so only an explicit error counts as refused; the list is
+    /// read again afterwards to show what the machine really has selected.
+    func selectProfile(_ id: String, completion: @escaping (Bool) -> Void = { _ in }) {
         if kind == .demo {
             demo.selectProfile(id)
             profiles = demo.profiles
             completion(true)
             return
         }
+        guard isConnected else {
+            notice = "The machine isn't connected."
+            completion(false)
+            return
+        }
+        // Show it as selected right away.
+        profiles = profiles.map {
+            MachineProfileSummary(id: $0.id, label: $0.label, isSelected: $0.id == id, isFavorite: $0.isFavorite,
+                                  isBrewLogs: $0.isBrewLogs, recipe: $0.recipe)
+        }
         send(["tp": "req:profiles:select", "id": id]) { [weak self] response in
             guard let self else { return }
-            let accepted = response != nil && response?["error"] == nil
-            if accepted {
-                self.notice = nil
-                self.refreshProfiles()
+            let error = response?["error"] as? String
+            if let error {
+                self.notice = "The machine didn't select the profile: \(error)"
             } else {
-                self.notice = "The machine didn't select the profile" + ((response?["error"] as? String).map { ": \($0)" } ?? ".")
+                self.notice = nil
             }
-            completion(accepted)
+            self.refreshProfiles()
+            completion(error == nil)
+        }
+    }
+
+    /// Deletes a profile on the machine (and forgets which BrewLog recipe it was sent from).
+    func deleteProfile(_ id: String) {
+        profiles.removeAll { $0.id == id }
+        if let recipeID = recipeID(forProfile: id) {
+            UserDefaults.standard.removeObject(forKey: "machine.profile." + recipeID)
+        }
+        if kind == .demo {
+            demo.deleteProfile(id)
+            profiles = demo.profiles
+            return
+        }
+        guard kind == .gaggimate, isConnected else { return }
+        send(["tp": "req:profiles:delete", "id": id]) { [weak self] response in
+            guard let self else { return }
+            if let error = response?["error"] as? String {
+                self.notice = "The machine didn't delete the profile: \(error)"
+            }
+            self.refreshProfiles()
         }
     }
 
@@ -719,9 +752,12 @@ private final class DemoMachine {
 
     /// Two espresso presets stand in for the profiles on a real machine.
     private var selectedProfile: String?
+    private var deletedProfiles: Set<String> = []
+
+    func deleteProfile(_ id: String) { deletedProfiles.insert(id) }
 
     var profiles: [MachineProfileSummary] {
-        let recipes = RecipeLibrary.presets.filter(\.method.isEspresso).prefix(2)
+        let recipes = RecipeLibrary.presets.filter(\.method.isEspresso).prefix(2).filter { !deletedProfiles.contains($0.id) }
         let selected = selectedProfile ?? recipes.first?.id
         return recipes.map {
             MachineProfileSummary(id: $0.id, label: $0.name, isSelected: $0.id == selected, isFavorite: false,

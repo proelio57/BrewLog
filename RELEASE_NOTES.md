@@ -3,12 +3,13 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• Recipes → Check now says what it found: "No new recipes" or "1 new recipe found: DAK Coffee" (and how many recipes were updated)
-• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose
+• Choosing a GaggiMate profile now takes effect in the app at once too (the app no longer waits for an answer the machine doesn't always send); the whole row is tappable
+• Picking one of your recipes for espresso sends it to the machine straight away, no extra question
+• Delete profiles from the machine: swipe left on a profile (Choose recipe, Machine profiles) or long-press it
 
 Android
-• Settings → Online recipe updates has a Check now button that says what it found: "No new recipes" or "1 new recipe found: DAK Coffee"
-• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose
+• Choosing a GaggiMate profile now takes effect in the app at once too (the app no longer waits for an answer the machine doesn't always send)
+• Delete profiles from the machine with the bin next to each profile (Machine profiles)
 
 Web
 • No changes in this release

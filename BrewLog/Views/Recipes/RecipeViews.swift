@@ -95,8 +95,7 @@ struct RecipePickerView: View {
     @Environment(MachineManager.self) private var machine
     @Environment(\.modelContext) private var context
     /// Espresso with a GaggiMate: a BrewLog recipe was chosen, ask whether to send it to the machine.
-    @State private var askSend = false
-    @State private var selectingProfile: String?
+    @State private var deletingProfile: MachineProfileSummary?
     @State private var detailRecipe: Recipe?
 
     /// Espresso on a machine with profiles: they come first and are used as they are.
@@ -132,22 +131,22 @@ struct RecipePickerView: View {
                     }
                     ForEach(machine.profiles) { profile in
                         Button { chooseProfile(profile) } label: {
-                            HStack {
-                                Label(profile.label, systemImage: "slider.horizontal.3").foregroundStyle(.primary)
-                                Spacer()
-                                if selectingProfile == profile.id {
-                                    ProgressView()
-                                } else if profile.isSelected {
-                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
-                                }
+                            MachineProfileRow(profile: profile)
+                        }
+                        .buttonStyle(.plain)
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) { deletingProfile = profile }
+                        }
+                        .contextMenu {
+                            Button("Delete from \(machine.displayName)", systemImage: "trash", role: .destructive) {
+                                deletingProfile = profile
                             }
                         }
-                        .disabled(selectingProfile != nil)
                     }
                 } header: {
                     Text("On \(machine.displayName)")
                 } footer: {
-                    Text("Brews with the profile as it is on the machine. A recipe below can be sent to the machine when you pick it.")
+                    Text("Tap a profile to brew with it: it is selected on the machine and here. Swipe left to delete it from the machine. A recipe below is sent to the machine when you pick it.")
                 }
             }
             ForEach(RecipeFilter.sections(custom: custom, presets: presets, method: method), id: \.title) { section in
@@ -156,14 +155,16 @@ struct RecipePickerView: View {
         }
         .task { if showsMachineProfiles { machine.refreshProfiles() } }
         .navigationDestination(item: $detailRecipe) { RecipeDetailView(recipe: $0) }
-        .confirmationDialog("Send to \(machine.displayName)?", isPresented: $askSend, titleVisibility: .visible) {
-            Button("Send to machine") {
-                machine.sendProfile(recipe: setup.scaledRecipe, dose: setup.dose, temperature: setup.waterTemp)
-                dismiss()
+        .confirmationDialog("Delete \(deletingProfile?.label ?? "profile") from \(machine.displayName)?",
+                            isPresented: Binding(get: { deletingProfile != nil }, set: { if !$0 { deletingProfile = nil } }),
+                            titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                if let profile = deletingProfile { machine.deleteProfile(profile.id) }
+                deletingProfile = nil
             }
-            Button("Not now", role: .cancel) { dismiss() }
+            Button("Cancel", role: .cancel) { deletingProfile = nil }
         } message: {
-            Text("\(setup.recipe.name) becomes a profile on the machine and is selected there, so the shot follows the recipe.")
+            Text("The profile is removed from the machine. Recipes in BrewLog stay.")
         }
         .navigationTitle("Choose recipe")
         .navigationBarTitleDisplayMode(.inline)
@@ -180,14 +181,21 @@ struct RecipePickerView: View {
             Button {
                 setup.select(recipe)
                 Haptics.tap()
-                if showsMachineProfiles { askSend = true } else { dismiss() }
+                // Espresso with a GaggiMate: the recipe goes to the machine as a profile and is selected there.
+                if showsMachineProfiles {
+                    machine.sendProfile(recipe: setup.scaledRecipe, dose: setup.dose, temperature: setup.waterTemp)
+                }
+                dismiss()
             } label: {
                 HStack {
                     RecipeRow(recipe: recipe)
+                    Spacer(minLength: 0)
                     if setup.recipe.id == recipe.id {
                         Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             // The recipe's details (taste profile, steps) — they used to be a card on the Brew tab.
@@ -199,19 +207,16 @@ struct RecipePickerView: View {
         }
     }
 
-    /// A profile on the machine: select it there and brew with it, nothing to send.
+    /// A profile on the machine: brew with it here right away and select it on the machine (which doesn't always
+    /// answer, so the app doesn't wait for it).
     @MainActor
     private func chooseProfile(_ profile: MachineProfileSummary) {
-        selectingProfile = profile.id
-        machine.selectProfile(profile.id) { accepted in
-            selectingProfile = nil
-            guard accepted else { return }
-            if let recipe = MachineProfileRecipe.recipe(for: profile, machine: machine, context: context) {
-                setup.select(recipe)
-            }
-            Haptics.tap()
-            dismiss()
+        if let recipe = MachineProfileRecipe.recipe(for: profile, machine: machine, context: context) {
+            setup.select(recipe)
         }
+        machine.selectProfile(profile.id)
+        Haptics.tap()
+        dismiss()
     }
 }
 

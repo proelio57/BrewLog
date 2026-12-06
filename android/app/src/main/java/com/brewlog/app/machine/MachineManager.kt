@@ -361,24 +361,47 @@ class MachineManager(
         }
     }
 
-    /** Selects a profile on the machine; `completion` gets whether the machine accepted it. */
-    fun selectProfile(id: String, completion: (Boolean) -> Unit) {
+    /**
+     * Selects a profile on the machine; `completion` gets whether the machine accepted it. GaggiMate doesn't always
+     * answer the select request (it switches all the same), so only an explicit error counts as refused; the list is
+     * read again afterwards to show what the machine really has selected.
+     */
+    fun selectProfile(id: String, completion: (Boolean) -> Unit = {}) {
         if (_state.value.kind == MachineKind.DEMO) {
             demo.selectProfile(id)
             _state.update { it.copy(profiles = demo.profiles) }
             completion(true)
             return
         }
+        if (!isConnected) {
+            _state.update { it.copy(notice = "The machine isn't connected.") }
+            completion(false)
+            return
+        }
+        // Show it as selected right away.
+        _state.update { s -> s.copy(profiles = s.profiles.map { it.copy(isSelected = it.id == id) }) }
         send(buildJsonObject { put("tp", "req:profiles:select"); put("id", id) }) { response ->
-            val accepted = response != null && response["error"] == null
-            if (accepted) {
-                _state.update { it.copy(notice = null) }
-                refreshProfiles()
-            } else {
-                val error = (response?.get("error") as? JsonPrimitive)?.content
-                _state.update { it.copy(notice = "The machine didn't select the profile" + (error?.let { e -> ": $e" } ?: ".")) }
-            }
-            completion(accepted)
+            val error = (response?.get("error") as? JsonPrimitive)?.content
+            _state.update { it.copy(notice = error?.let { e -> "The machine didn't select the profile: $e" }) }
+            refreshProfiles()
+            completion(error == null)
+        }
+    }
+
+    /** Deletes a profile on the machine (and forgets which BrewLog recipe it was sent from). */
+    fun deleteProfile(id: String) {
+        _state.update { s -> s.copy(profiles = s.profiles.filterNot { it.id == id }) }
+        recipeIdForProfile(id)?.let { prefs.edit().remove("machine.profile.$it").apply() }
+        if (_state.value.kind == MachineKind.DEMO) {
+            demo.deleteProfile(id)
+            _state.update { it.copy(profiles = demo.profiles) }
+            return
+        }
+        if (_state.value.kind != MachineKind.GAGGIMATE || !isConnected) return
+        send(buildJsonObject { put("tp", "req:profiles:delete"); put("id", id) }) { response ->
+            val error = (response?.get("error") as? JsonPrimitive)?.content
+            if (error != null) _state.update { it.copy(notice = "The machine didn't delete the profile: $error") }
+            refreshProfiles()
         }
     }
 
@@ -573,10 +596,13 @@ private class DemoMachine(
     private var peak = 9.0
     private var duration = 28.0
     private var selectedProfile: String? = null
+    private val deletedProfiles = mutableSetOf<String>()
+
+    fun deleteProfile(id: String) { deletedProfiles.add(id) }
 
     val profiles: List<MachineProfileSummary>
         get() {
-            val recipes = presets().filter { it.method.isEspresso }.take(2)
+            val recipes = presets().filter { it.method.isEspresso }.take(2).filter { it.id !in deletedProfiles }
             val selected = selectedProfile ?: recipes.firstOrNull()?.id
             return recipes.map {
                 MachineProfileSummary(
