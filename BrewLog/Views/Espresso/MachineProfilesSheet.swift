@@ -8,7 +8,7 @@ struct MachineProfilesSheet: View {
     @Environment(BrewSetup.self) private var setup
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var selecting: String?
+    @State private var deleting: MachineProfileSummary?
 
     var body: some View {
         NavigationStack {
@@ -25,15 +25,19 @@ struct MachineProfilesSheet: View {
                         }
                     }
                     ForEach(machine.profiles) { profile in
-                        Button { choose(profile) } label: { row(profile) }
-                            .disabled(selecting != nil || !machine.isConnected)
+                        Button { choose(profile) } label: { MachineProfileRow(profile: profile) }
+                            .buttonStyle(.plain)
+                            .disabled(!machine.isConnected)
+                            .swipeActions {
+                                Button("Delete", systemImage: "trash", role: .destructive) { deleting = profile }
+                            }
                     }
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
-                        if let notice = machine.notice, selecting == nil {
+                        if let notice = machine.notice {
                             Text(notice).foregroundStyle(.orange)
                         }
-                        Text("Selecting a profile sets it on the machine and brews with it here: BrewLog takes the yield, time and pressure from it.")
+                        Text("Tap a profile to brew with it: it is selected on the machine and here, with its yield, time and pressure. Swipe left to delete it from the machine.")
                     }
                 }
             }
@@ -43,37 +47,57 @@ struct MachineProfilesSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .refreshable { machine.refreshProfiles() }
+            .confirmationDialog("Delete \(deleting?.label ?? "profile") from \(machine.displayName)?",
+                                isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                                titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    if let profile = deleting { machine.deleteProfile(profile.id) }
+                    deleting = nil
+                }
+                Button("Cancel", role: .cancel) { deleting = nil }
+            } message: {
+                Text("The profile is removed from the machine. Recipes in BrewLog stay.")
+            }
             .task { machine.refreshProfiles() }
         }
         .presentationDetents([.medium, .large])
     }
 
-    private func row(_ profile: MachineProfileSummary) -> some View {
+    /// Brew with the profile here right away and select it on the machine (which doesn't always answer).
+    @MainActor
+    private func choose(_ profile: MachineProfileSummary) {
+        if let recipe = MachineProfileRecipe.recipe(for: profile, machine: machine, context: context) { setup.select(recipe) }
+        machine.selectProfile(profile.id)
+        Haptics.tap()
+        dismiss()
+    }
+}
+
+/// One profile on the machine: the whole row is the button.
+struct MachineProfileRow: View {
+    let profile: MachineProfileSummary
+
+    var body: some View {
         HStack {
+            Image(systemName: "slider.horizontal.3").foregroundStyle(Color.accentColor).frame(width: 26)
             Text(profile.label).foregroundStyle(.primary)
             if profile.isFavorite {
                 Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
                     .accessibilityLabel("Favorite")
             }
-            Spacer()
-            if selecting == profile.id {
-                ProgressView()
-            } else if profile.isSelected {
-                Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
+            if profile.isBrewLogs {
+                Text("BrewLog").font(.caption2).foregroundStyle(.secondary)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Color(.tertiarySystemFill), in: Capsule())
+            }
+            Spacer(minLength: 8)
+            if profile.isSelected {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
                     .accessibilityLabel("Selected")
             }
         }
-    }
-
-    @MainActor
-    private func choose(_ profile: MachineProfileSummary) {
-        selecting = profile.id
-        machine.selectProfile(profile.id) { accepted in
-            selecting = nil
-            guard accepted else { return }
-            if let recipe = MachineProfileRecipe.recipe(for: profile, machine: machine, context: context) { setup.select(recipe) }
-            dismiss()
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 

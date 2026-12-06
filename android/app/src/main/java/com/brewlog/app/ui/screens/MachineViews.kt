@@ -1,5 +1,6 @@
 package com.brewlog.app.ui.screens
 
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -322,10 +323,23 @@ fun MachineProfilesSheet(onDismiss: () -> Unit) {
     val container = LocalContainer.current
     val machine = container.machine
     val state by machine.state.collectAsStateWithLifecycle()
-    var selecting by remember { mutableStateOf<String?>(null) }
+    var deleting by remember { mutableStateOf<com.brewlog.app.machine.MachineProfileSummary?>(null) }
 
     LaunchedEffect(Unit) {
         machine.refreshProfiles()
+    }
+    deleting?.let { profile ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text("Delete ${profile.label} from ${machine.displayName}?") },
+            text = { Text("The profile is removed from the machine. Recipes in BrewLog stay.") },
+            confirmButton = {
+                TextButton(onClick = { machine.deleteProfile(profile.id); deleting = null }) {
+                    Text("Delete", color = Color(0xFFD32F2F))
+                }
+            },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -368,17 +382,12 @@ fun MachineProfilesSheet(onDismiss: () -> Unit) {
                 items(state.profiles, key = { it.id }) { profile ->
                     Surface(
                         onClick = {
-                            selecting = profile.id
-                            machine.selectProfile(profile.id) { accepted ->
-                                selecting = null
-                                if (accepted) {
-                                    val r = resolveProfileRecipe(profile, container)
-                                    if (r != null) container.espressoSetup.select(r)
-                                    onDismiss()
-                                }
-                            }
+                            // Brew with it here right away; the machine doesn't always answer the select.
+                            resolveProfileRecipe(profile, container)?.let { container.espressoSetup.select(it) }
+                            machine.selectProfile(profile.id)
+                            onDismiss()
                         },
-                        enabled = selecting == null && state.isConnected,
+                        enabled = state.isConnected,
                         shape = RoundedCornerShape(12.dp),
                         color = Color.Transparent,
                         modifier = Modifier.fillMaxWidth(),
@@ -398,10 +407,12 @@ fun MachineProfilesSheet(onDismiss: () -> Unit) {
                                 Icon(Icons.Filled.Star, contentDescription = "Favorite", tint = Color(0xFFFFCC00), modifier = Modifier.size(16.dp))
                             }
                             Spacer(Modifier.weight(1f))
-                            if (selecting == profile.id) {
-                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                            } else if (profile.isSelected) {
+                            if (profile.isSelected) {
                                 Icon(Icons.Filled.Check, contentDescription = "Selected", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                            }
+                            IconButton(onClick = { deleting = profile }) {
+                                Icon(Icons.Filled.Delete, contentDescription = "Delete from the machine",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                             }
                         }
                     }
@@ -409,12 +420,10 @@ fun MachineProfilesSheet(onDismiss: () -> Unit) {
             }
 
             state.notice?.let { notice ->
-                if (selecting == null) {
-                    Text(notice, color = Color(0xFFFF9500), style = MaterialTheme.typography.bodySmall)
-                }
+                Text(notice, color = Color(0xFFFF9500), style = MaterialTheme.typography.bodySmall)
             }
             Text(
-                "Selecting a profile sets it on the machine and brews with it here: BrewLog takes the yield, time and pressure from it.",
+                "Tap a profile to brew with it: it is selected on the machine and here, with its yield, time and pressure. The bin deletes it from the machine.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
