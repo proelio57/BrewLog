@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.21.0",
+          "buildVersion": "180",
+          "date": "2026-12-06T11:32:00Z",
+          "localizedDescription": "• Choosing a GaggiMate profile now takes effect in the app at once too (the app no longer waits for an answer the machine doesn't always send); the whole row is tappable\n• Picking one of your recipes for espresso, or Brew this on an espresso recipe, sends it to the machine straight away, no extra question\n• Delete profiles from the machine: swipe left on a profile (Choose recipe, Machine profiles) or long-press it",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.21.0/BrewLog.ipa",
+          "size": 13099999,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.20.0",
           "buildVersion": "177",
           "date": "2026-11-30T09:17:30Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.14.0/BrewLog.ipa",
           "size": 12892451,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.13.0",
-          "buildVersion": "147",
-          "date": "2026-11-24T16:31:32Z",
-          "localizedDescription": "iOS\n• Settings are split into pages: Scale, Machine, Shot, Power & smart plug, Brew assistant, Sound/haptics/voice, and Recipes/backup/data, with a one-line summary for each\n• The long help text under \"Espresso machine\" is now one short note under each setting\n• Opening the machine from its card goes straight to the Machine settings\n• Fixed: the \"Your machine\" row in Settings had a huge empty space\n\nAndroid\n• No changes in this release\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.13.0/BrewLog.ipa",
-          "size": 12892275,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.20.0",
-      "versionDate": "2026-11-30T09:17:30Z",
-      "versionDescription": "• Before the brew (rinsing, getting ready, weighing the beans) a small bar under the weight shows how far you are to the bean dose\n• Recipes → Check now says what it found: \"No new recipes\" or \"1 new recipe found: DAK Coffee\" (and how many recipes were updated)",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.20.0/BrewLog.ipa",
-      "size": 13076922
+      "version": "2.21.0",
+      "versionDate": "2026-12-06T11:32:00Z",
+      "versionDescription": "• Choosing a GaggiMate profile now takes effect in the app at once too (the app no longer waits for an answer the machine doesn't always send); the whole row is tappable\n• Picking one of your recipes for espresso, or Brew this on an espresso recipe, sends it to the machine straight away, no extra question\n• Delete profiles from the machine: swipe left on a profile (Choose recipe, Machine profiles) or long-press it",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.21.0/BrewLog.ipa",
+      "size": 13099999
     }
   ],
   "news": []
