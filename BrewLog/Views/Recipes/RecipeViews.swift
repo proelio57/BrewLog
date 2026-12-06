@@ -258,6 +258,8 @@ func methodBinding(_ raw: Binding<String>) -> Binding<BrewMethod?> {
 struct RecipeDetailView: View {
     let recipe: Recipe
 
+    @Environment(MachineManager.self) private var machine
+
     @Environment(BrewSetup.self) private var setup
     @Environment(\.espressoSetup) private var espressoSetup
     @AppStorage(SettingsKey.brewMode) private var brewMode = BrewMode.filter.rawValue
@@ -358,6 +360,11 @@ struct RecipeDetailView: View {
                     let mode = BrewMode.of(recipe)
                     (mode == .espresso ? espressoSetup : setup).select(recipe)
                     brewMode = mode.rawValue
+                    // Espresso with a GaggiMate: the recipe goes to the machine too, so the shot follows it.
+                    if mode == .espresso, machine.canChooseProfile {
+                        machine.sendProfile(recipe: espressoSetup.scaledRecipe, dose: espressoSetup.dose,
+                                            temperature: espressoSetup.waterTemp)
+                    }
                     // Straight into the brew screen with this recipe (the Brew tab starts it when it shows).
                     router.brewNow()
                 } label: {
