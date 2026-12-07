@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.22.0",
+          "buildVersion": "183",
+          "date": "2026-12-07T09:30:25Z",
+          "localizedDescription": "• Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view\n• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.22.0/BrewLog.ipa",
+          "size": 13116510,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.21.0",
           "buildVersion": "180",
           "date": "2026-12-06T11:32:00Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.15.0/BrewLog.ipa",
           "size": 12923681,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.14.0",
-          "buildVersion": "150",
-          "date": "2026-11-24T18:28:45Z",
-          "localizedDescription": "iOS\n• Brew tab (filter) is more compact: the numbers sit on the controls (coffee, water with ratio, temperature), the scale is one slim row, the recipe's grind is with the grinder\n• \"Before you brew\" (weigh the beans, rinse the paper) is only in Settings → Brew assistant; the recipe's details are behind the ⓘ in Choose recipe\n• Espresso: the dose, yield and milk numbers sit on the controls too\n• After an update, a \"What's new\" screen lists what changed for iOS (once per version; also under Settings → About)\n\nAndroid\n• After an update, a \"What's new\" window lists what changed for Android (once per version)\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.14.0/BrewLog.ipa",
-          "size": 12892451,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.21.0",
-      "versionDate": "2026-12-06T11:32:00Z",
-      "versionDescription": "• Choosing a GaggiMate profile now takes effect in the app at once too (the app no longer waits for an answer the machine doesn't always send); the whole row is tappable\n• Picking one of your recipes for espresso, or Brew this on an espresso recipe, sends it to the machine straight away, no extra question\n• Delete profiles from the machine: swipe left on a profile (Choose recipe, Machine profiles) or long-press it",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.21.0/BrewLog.ipa",
-      "size": 13099999
+      "version": "2.22.0",
+      "versionDate": "2026-12-07T09:30:25Z",
+      "versionDescription": "• Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view\n• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.22.0/BrewLog.ipa",
+      "size": 13116510
     }
   ],
   "news": []
