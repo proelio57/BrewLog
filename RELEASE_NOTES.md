@@ -4,9 +4,11 @@
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
 • Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view
+• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade
 
 Android
 • Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view
+• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade
 
 Web
 • No changes in this release

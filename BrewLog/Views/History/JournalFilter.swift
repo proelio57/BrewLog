@@ -41,4 +41,27 @@ struct JournalFilter: Equatable {
         for case let name? in names where !name.isEmpty { counts[name, default: 0] += 1 }
         return counts.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.map(\.key)
     }
+
+    /// A bean in the Bean menu: its name, its roaster and the full name the filter matches on.
+    struct BeanOption: Equatable {
+        let name: String
+        let roaster: String
+        let display: String
+    }
+
+    /// The beans for the Bean menu, grouped by roaster (alphabetical, beans without a roaster last), each group's
+    /// beans by name; every bean once.
+    static func beansByRoaster(_ beans: [BeanOption]) -> [(roaster: String, beans: [BeanOption])] {
+        var seen = Set<String>()
+        let unique = beans.filter { !$0.display.isEmpty && seen.insert($0.display).inserted }
+        let groups = Dictionary(grouping: unique, by: \.roaster)
+        return groups.keys
+            .sorted { a, b in
+                if a.isEmpty != b.isEmpty { return !a.isEmpty }
+                return a.localizedCaseInsensitiveCompare(b) == .orderedAscending
+            }
+            .map { key in
+                (key, groups[key, default: []].sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending })
+            }
+    }
 }

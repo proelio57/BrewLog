@@ -42,7 +42,10 @@ struct HistoryListView: View {
                     List {
                         Section {
                             JournalFilterBar(filter: $filter,
-                                             beans: JournalFilter.options(brews.map { $0.bean?.displayName }),
+                                             beans: brews.compactMap { brew in
+                                                 brew.bean.map { JournalFilter.BeanOption(name: $0.name, roaster: $0.roaster,
+                                                                                          display: $0.displayName) }
+                                             },
                                              recipes: JournalFilter.options(brews.map(\.recipeName)))
                         }
                         .listRowInsets(EdgeInsets())
@@ -103,7 +106,7 @@ struct HistoryListView: View {
 /// Chips above the journal: All / Filter / Espresso, To review, and menus for one bean or one recipe.
 private struct JournalFilterBar: View {
     @Binding var filter: JournalFilter
-    let beans: [String]
+    let beans: [JournalFilter.BeanOption]
     let recipes: [String]
 
     var body: some View {
@@ -132,8 +135,7 @@ private struct JournalFilterBar: View {
             if !beans.isEmpty || recipes.count > 1 {
                 HStack(spacing: 8) {
                     if !beans.isEmpty {
-                        menu(title: "Bean", symbol: "leaf", options: beans, selection: $filter.bean)
-                            .accessibilityIdentifier("journal.filter.bean")
+                        beanMenu.accessibilityIdentifier("journal.filter.bean")
                     }
                     if recipes.count > 1 {
                         menu(title: "Recipe", symbol: "book.closed", options: recipes, selection: $filter.recipe)
@@ -145,6 +147,30 @@ private struct JournalFilterBar: View {
         }
         .buttonStyle(.plain)
         .padding(.vertical, 6)
+    }
+
+    /// The beans grouped under their roaster; the chip shows just the bean's name.
+    private var beanMenu: some View {
+        let groups = JournalFilter.beansByRoaster(beans)
+        let chosen = beans.first { $0.display == filter.bean }
+        return Menu {
+            Button("Any bean") { filter.bean = nil }
+            ForEach(groups, id: \.roaster) { group in
+                Section(group.roaster.isEmpty ? "No roaster" : group.roaster) {
+                    ForEach(group.beans, id: \.display) { bean in
+                        Button {
+                            filter.bean = bean.display
+                        } label: {
+                            if filter.bean == bean.display { Label(bean.name, systemImage: "checkmark") } else { Text(bean.name) }
+                        }
+                    }
+                }
+            }
+        } label: {
+            Chip(title: chosen?.name ?? "Bean", symbol: "leaf", isSelected: filter.bean != nil)
+                .lineLimit(1)
+                .frame(maxWidth: 200)
+        }
     }
 
     private func menu(title: String, symbol: String, options: [String], selection: Binding<String?>) -> some View {
@@ -179,10 +205,17 @@ private struct BrewRow: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(brew.recipeName).font(.headline)
-                Text(brew.bean?.displayName ?? "No beans")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                // The bean, then its roaster a shade lighter, so the two don't run together.
+                Group {
+                    if let bean = brew.bean {
+                        Text(bean.name).foregroundStyle(.secondary)
+                            + Text(bean.roaster.isEmpty ? "" : "  ·  \(bean.roaster)").foregroundStyle(.tertiary)
+                    } else {
+                        Text("No beans").foregroundStyle(.secondary)
+                    }
+                }
+                .font(.subheadline)
+                .lineLimit(1)
                 HStack(spacing: 8) {
                     Text(brew.date.formatted(.relative(presentation: .named)))
                     Text("·")
