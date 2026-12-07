@@ -265,20 +265,23 @@ fun JournalScreen(nav: NavHostController) {
 @Composable
 private fun JournalFilterBar(filter: JournalFilter, beans: List<String>, recipes: List<String>, onChange: (JournalFilter) -> Unit) {
     val haptics = LocalContainer.current.haptics
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(JournalFilter.Kind.entries.toList()) { kind ->
-            FilterChip(selected = filter.kind == kind, onClick = { onChange(filter.copy(kind = kind)); haptics.tap() },
-                label = { Text(kind.title) })
+    androidx.compose.foundation.layout.Column {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(JournalFilter.Kind.entries.toList()) { kind ->
+                FilterChip(selected = filter.kind == kind, onClick = { onChange(filter.copy(kind = kind)); haptics.tap() },
+                    label = { Text(kind.title) })
+            }
+            item {
+                FilterChip(selected = filter.toReview, onClick = { onChange(filter.copy(toReview = !filter.toReview)); haptics.tap() },
+                    label = { Text("To review") })
+            }
         }
-        item {
-            FilterChip(selected = filter.toReview, onClick = { onChange(filter.copy(toReview = !filter.toReview)); haptics.tap() },
-                label = { Text("To review") })
-        }
-        if (beans.isNotEmpty()) {
-            item { ChoiceChip("Bean", beans, filter.bean) { onChange(filter.copy(bean = it)) } }
-        }
-        if (recipes.size > 1) {
-            item { ChoiceChip("Recipe", recipes, filter.recipe) { onChange(filter.copy(recipe = it)) } }
+        // Bean and recipe on their own row, so they are in view instead of at the end of the chips.
+        if (beans.isNotEmpty() || recipes.size > 1) {
+            androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (beans.isNotEmpty()) ChoiceChip("Bean", beans, filter.bean) { onChange(filter.copy(bean = it)) }
+                if (recipes.size > 1) ChoiceChip("Recipe", recipes, filter.recipe) { onChange(filter.copy(recipe = it)) }
+            }
         }
     }
 }

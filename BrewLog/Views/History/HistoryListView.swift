@@ -107,34 +107,44 @@ private struct JournalFilterBar: View {
     let recipes: [String]
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(JournalFilter.Kind.allCases) { kind in
+        VStack(alignment: .leading, spacing: 4) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(JournalFilter.Kind.allCases) { kind in
+                        Button {
+                            filter.kind = kind
+                            Haptics.tap()
+                        } label: {
+                            Chip(title: kind.title, isSelected: filter.kind == kind)
+                        }
+                        .accessibilityIdentifier("journal.filter.\(kind.rawValue)")
+                    }
                     Button {
-                        filter.kind = kind
+                        filter.toReview.toggle()
                         Haptics.tap()
                     } label: {
-                        Chip(title: kind.title, isSelected: filter.kind == kind)
+                        Chip(title: "To review", symbol: "star", isSelected: filter.toReview)
                     }
-                    .accessibilityIdentifier("journal.filter.\(kind.rawValue)")
                 }
-                Button {
-                    filter.toReview.toggle()
-                    Haptics.tap()
-                } label: {
-                    Chip(title: "To review", symbol: "star", isSelected: filter.toReview)
-                }
-                if !beans.isEmpty {
-                    menu(title: "Bean", symbol: "leaf", options: beans, selection: $filter.bean)
-                }
-                if recipes.count > 1 {
-                    menu(title: "Recipe", symbol: "book.closed", options: recipes, selection: $filter.recipe)
-                }
+                .padding(.horizontal, 16)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
+            // Bean and recipe on their own row, so they are in view instead of at the end of the chips.
+            if !beans.isEmpty || recipes.count > 1 {
+                HStack(spacing: 8) {
+                    if !beans.isEmpty {
+                        menu(title: "Bean", symbol: "leaf", options: beans, selection: $filter.bean)
+                            .accessibilityIdentifier("journal.filter.bean")
+                    }
+                    if recipes.count > 1 {
+                        menu(title: "Recipe", symbol: "book.closed", options: recipes, selection: $filter.recipe)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 16)
+            }
         }
+        .buttonStyle(.plain)
+        .padding(.vertical, 6)
     }
 
     private func menu(title: String, symbol: String, options: [String], selection: Binding<String?>) -> some View {
@@ -151,7 +161,7 @@ private struct JournalFilterBar: View {
         } label: {
             Chip(title: selection.wrappedValue ?? title, symbol: symbol, isSelected: selection.wrappedValue != nil)
                 .lineLimit(1)
-                .frame(maxWidth: 220)
+                .frame(maxWidth: 200)
         }
     }
 }
