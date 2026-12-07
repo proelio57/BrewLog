@@ -3,12 +3,10 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view
-• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade
+• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together
 
 Android
-• Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view
-• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade
+• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together
 
 Web
 • No changes in this release

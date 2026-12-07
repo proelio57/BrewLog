@@ -383,7 +383,7 @@ struct BrewDetailView: View {
                 VStack(spacing: 12) {
                     HStack(spacing: 10) {
                         let options = (beans + (brew.bean.map { $0.isArchived ? [$0] : [] } ?? []))
-                            .map { PickerOption(id: $0.id, name: $0.displayName) }
+                            .map { PickerOption.bean($0) }
                         MenuPickerRow(title: "Beans", symbol: "leaf.fill", options: options,
                                       selection: Binding(get: { brew.bean?.id }, set: { id in
                                           assignBean((beans + [brew.bean].compactMap { $0 }).first { $0.id == id })
