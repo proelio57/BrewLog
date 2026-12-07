@@ -184,6 +184,32 @@ struct FlowLayout: Layout {
 struct PickerOption: Identifiable, Hashable {
     let id: UUID
     let name: String
+    /// A heading the option is listed under (a bean's roaster); nil = no headings.
+    var group: String? = nil
+
+    /// A bean: its name, listed under its roaster.
+    static func bean(_ bean: Bean) -> PickerOption {
+        PickerOption(id: bean.id, name: bean.name, group: bean.roaster.trimmingCharacters(in: .whitespaces))
+    }
+
+    /// Options under their headings: headings alphabetical (case-insensitive, the first spelling wins), options
+    /// without one last under "Other", each group's options by name.
+    static func grouped(_ options: [PickerOption]) -> [(title: String, options: [PickerOption])] {
+        var order: [String] = []
+        var groups: [String: (title: String, options: [PickerOption])] = [:]
+        for option in options {
+            let title = option.group ?? ""
+            let key = title.lowercased()
+            if groups[key] == nil { order.append(key); groups[key] = (title, []) }
+            groups[key]?.options.append(option)
+        }
+        return order
+            .sorted { a, b in a.isEmpty != b.isEmpty ? !a.isEmpty : a < b }
+            .compactMap { key in groups[key].map { group in
+                (group.title.isEmpty ? "Other" : group.title,
+                 group.options.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending })
+            } }
+    }
 }
 
 /// A compact "Title ……… Selection ⌃⌄" row. Long names truncate to one line instead of wrapping.
@@ -207,8 +233,19 @@ struct MenuPickerRow: View {
             Menu {
                 Picker(title, selection: $selection) {
                     Text(noneLabel).tag(UUID?.none)
-                    ForEach(options) { option in
-                        Text(option.name).tag(Optional(option.id))
+                    if options.contains(where: { $0.group != nil }) {
+                        // Beans: under their roaster, so name and roaster don't run together.
+                        ForEach(PickerOption.grouped(options), id: \.title) { group in
+                            Section(group.title) {
+                                ForEach(group.options) { option in
+                                    Text(option.name).tag(Optional(option.id))
+                                }
+                            }
+                        }
+                    } else {
+                        ForEach(options) { option in
+                            Text(option.name).tag(Optional(option.id))
+                        }
                     }
                 }
             } label: {

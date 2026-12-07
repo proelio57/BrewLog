@@ -327,7 +327,7 @@ private struct SetupScreen: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 10) {
                     MenuPickerRow(title: "Beans", symbol: "leaf.fill",
-                                  options: beans.map { PickerOption(id: $0.id, name: $0.displayName) },
+                                  options: beans.map { PickerOption.bean($0) },
                                   selection: $setup.beanID, noneLabel: "None")
                     Button { showNewBean = true } label: {
                         Image(systemName: "plus.circle.fill").font(.title3)

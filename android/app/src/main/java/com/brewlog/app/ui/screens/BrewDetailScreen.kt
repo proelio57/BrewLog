@@ -406,7 +406,7 @@ private fun DetailsCard(nav: NavHostController, brew: Brew) {
     val container = LocalContainer.current
     val repo = container.repository
     val data by repo.data.collectAsStateWithLifecycle()
-    val beanOptions = data.beans.filter { !it.isArchived || it.id == brew.beanId }.map { PickerOption(it.id, it.displayName) }
+    val beanOptions = data.beans.filter { !it.isArchived || it.id == brew.beanId }.map { PickerOption.bean(it) }
     var notes by remember(brew.id) { mutableStateOf(brew.notes) }
     SectionHeader("Details")
     Spacer(Modifier.height(8.dp))
