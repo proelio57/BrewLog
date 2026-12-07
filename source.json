@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.23.0",
+          "buildVersion": "185",
+          "date": "2026-12-07T12:42:42Z",
+          "localizedDescription": "• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.23.0/BrewLog.ipa",
+          "size": 13126495,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.22.0",
           "buildVersion": "183",
           "date": "2026-12-07T09:30:25Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.16.0/BrewLog.ipa",
           "size": 12940433,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.15.0",
-          "buildVersion": "152",
-          "date": "2026-11-24T19:30:43Z",
-          "localizedDescription": "iOS\n• New Settings → Appearance: choose the accent color (copper, blue, green, purple, red, graphite) and light, dark or system\n\nAndroid\n• Settings → Appearance: choose the accent color (copper, blue, green, purple, red, graphite) next to light and dark\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.15.0/BrewLog.ipa",
-          "size": 12923681,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.22.0",
-      "versionDate": "2026-12-07T09:30:25Z",
-      "versionDescription": "• Journal: the Bean and Recipe filters have their own row under the chips, so they are always in view\n• Journal: the Bean filter lists the beans grouped by roaster, and each brew shows the bean with its roaster set apart in a lighter shade",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.22.0/BrewLog.ipa",
-      "size": 13116510
+      "version": "2.23.0",
+      "versionDate": "2026-12-07T12:42:42Z",
+      "versionDescription": "• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.23.0/BrewLog.ipa",
+      "size": 13126495
     }
   ],
   "news": []
