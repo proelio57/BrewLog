@@ -1,5 +1,6 @@
 package com.brewlog.app.ui.screens
 
+import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.ExperimentalFoundationApi
 import com.brewlog.app.domain.JournalFilter
 import androidx.compose.material3.FilterChip
@@ -185,7 +186,7 @@ fun JournalScreen(nav: NavHostController) {
             item {
                 JournalFilterBar(
                     filter = filter,
-                    beans = JournalFilter.options(brews.map { beans[it.beanId]?.displayName }),
+                    beans = brews.mapNotNull { beans[it.beanId] }.distinctBy { it.displayName },
                     recipes = JournalFilter.options(brews.map { it.recipeName }),
                     onChange = { filter = it },
                 )
@@ -218,7 +219,7 @@ fun JournalScreen(nav: NavHostController) {
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
                         .combinedClickable(onClick = { nav.navigate(Routes.brewDetail(brew.id)) }, onLongClick = { toDelete = brew }),
                 ) {
-                    BrewRow(brew, beans[brew.beanId]?.displayName)
+                    BrewRow(brew, beans[brew.beanId])
                 }
             }
             item {
@@ -263,22 +264,51 @@ fun JournalScreen(nav: NavHostController) {
 
 /** Chips above the journal: All / Filter / Espresso, To review, and menus for one bean or one recipe. */
 @Composable
-private fun JournalFilterBar(filter: JournalFilter, beans: List<String>, recipes: List<String>, onChange: (JournalFilter) -> Unit) {
+private fun JournalFilterBar(filter: JournalFilter, beans: List<com.brewlog.app.domain.Bean>, recipes: List<String>, onChange: (JournalFilter) -> Unit) {
     val haptics = LocalContainer.current.haptics
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(JournalFilter.Kind.entries.toList()) { kind ->
-            FilterChip(selected = filter.kind == kind, onClick = { onChange(filter.copy(kind = kind)); haptics.tap() },
-                label = { Text(kind.title) })
+    androidx.compose.foundation.layout.Column {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(JournalFilter.Kind.entries.toList()) { kind ->
+                FilterChip(selected = filter.kind == kind, onClick = { onChange(filter.copy(kind = kind)); haptics.tap() },
+                    label = { Text(kind.title) })
+            }
+            item {
+                FilterChip(selected = filter.toReview, onClick = { onChange(filter.copy(toReview = !filter.toReview)); haptics.tap() },
+                    label = { Text("To review") })
+            }
         }
-        item {
-            FilterChip(selected = filter.toReview, onClick = { onChange(filter.copy(toReview = !filter.toReview)); haptics.tap() },
-                label = { Text("To review") })
+        // Bean and recipe on their own row, so they are in view instead of at the end of the chips.
+        if (beans.isNotEmpty() || recipes.size > 1) {
+            androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (beans.isNotEmpty()) BeanChip(beans, filter.bean) { onChange(filter.copy(bean = it)) }
+                if (recipes.size > 1) ChoiceChip("Recipe", recipes, filter.recipe) { onChange(filter.copy(recipe = it)) }
+            }
         }
-        if (beans.isNotEmpty()) {
-            item { ChoiceChip("Bean", beans, filter.bean) { onChange(filter.copy(bean = it)) } }
-        }
-        if (recipes.size > 1) {
-            item { ChoiceChip("Recipe", recipes, filter.recipe) { onChange(filter.copy(recipe = it)) } }
+    }
+}
+
+/** The Bean chip: beans grouped under their roaster; the chip shows just the bean's name. */
+@Composable
+private fun BeanChip(beans: List<com.brewlog.app.domain.Bean>, selection: String?, onSelect: (String?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val chosen = beans.firstOrNull { it.displayName == selection }
+    val groups = beans.groupBy { it.roaster.trim() }.toList()
+        .sortedWith(compareBy<Pair<String, List<com.brewlog.app.domain.Bean>>> { it.first.isEmpty() }.thenBy { it.first.lowercase() })
+    Box {
+        FilterChip(selected = selection != null, onClick = { open = true },
+            label = { Text(chosen?.name ?: "Bean", maxLines = 1, modifier = Modifier.widthIn(max = 200.dp)) })
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text("Any bean") }, onClick = { onSelect(null); open = false })
+            groups.forEach { (roaster, list) ->
+                Text(roaster.ifEmpty { "No roaster" }, style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 2.dp))
+                list.sortedBy { it.name.lowercase() }.forEach { bean ->
+                    DropdownMenuItem(
+                        text = { Text(if (bean.displayName == selection) "✓ ${bean.name}" else bean.name) },
+                        onClick = { onSelect(bean.displayName); open = false },
+                    )
+                }
+            }
         }
     }
 }
@@ -303,7 +333,7 @@ private fun ChoiceChip(title: String, options: List<String>, selection: String?,
 }
 
 @Composable
-private fun BrewRow(brew: Brew, beanName: String?) {
+private fun BrewRow(brew: Brew, bean: com.brewlog.app.domain.Bean?) {
     val tint = when {
         TasteFeedback.PERFECT in brew.feedback -> GoodGreen
         brew.feedback.isNotEmpty() -> WarnOrange
@@ -317,7 +347,18 @@ private fun BrewRow(brew: Brew, beanName: String?) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(brew.recipeName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(beanName ?: "No beans", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            // The bean, then its roaster a shade lighter, so the two don't run together.
+            Text(
+                androidx.compose.ui.text.buildAnnotatedString {
+                    append(bean?.name ?: "No beans")
+                    if (bean != null && bean.roaster.isNotEmpty()) {
+                        withStyle(androidx.compose.ui.text.SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))) {
+                            append("  ·  " + bean.roaster)
+                        }
+                    }
+                },
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+            )
             Text(
                 listOfNotNull(formatDate(brew.date), brew.totalTime.mmss(), brew.grindDisplay.ifEmpty { null }).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

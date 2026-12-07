@@ -30,4 +30,17 @@ final class JournalFilterTests: XCTestCase {
     func testOptionsMostFrequentFirst() {
         XCTAssertEqual(JournalFilter.options(["B", "A", nil, "", "B", "C", "A", "B"]), ["B", "A", "C"])
     }
+
+    func testBeansAreGroupedByRoaster() {
+        func bean(_ name: String, _ roaster: String) -> JournalFilter.BeanOption {
+            .init(name: name, roaster: roaster, display: roaster.isEmpty ? name : "\(name) · \(roaster)")
+        }
+        let groups = JournalFilter.beansByRoaster([
+            bean("Kenya", "DAK"), bean("Blackberry Dust", "DAK"), bean("Guji", ""), bean("Kenya", "DAK"), bean("Ruiru", "April"),
+        ])
+        XCTAssertEqual(groups.map(\.roaster), ["April", "DAK", ""])
+        XCTAssertEqual(groups[1].beans.map(\.name), ["Blackberry Dust", "Kenya"])
+        XCTAssertEqual(groups[2].beans.map(\.name), ["Guji"])
+    }
 }
+
