@@ -16,6 +16,15 @@
       "category": "lifestyle",
       "versions": [
         {
+          "version": "2.24.0",
+          "buildVersion": "187",
+          "date": "2026-12-09T17:58:01Z",
+          "localizedDescription": "• Live Activity: the brew timer now also runs in the Dynamic Island while brewing (left), with the weight on the right; the small island shows the timer too",
+          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.24.0/BrewLog.ipa",
+          "size": 13127870,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "2.23.0",
           "buildVersion": "185",
           "date": "2026-12-07T12:42:42Z",
@@ -95,15 +104,6 @@
           "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.17.0/BrewLog.ipa",
           "size": 13030013,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "2.16.0",
-          "buildVersion": "154",
-          "date": "2026-11-25T07:30:31Z",
-          "localizedDescription": "iOS\n• Tap a bean's photo to see it full screen (pinch to zoom, double tap to reset)\n\nAndroid\n• Tap a bean's photo to see it full screen (pinch to zoom, double tap to reset)\n\nWeb\n• No changes in this release",
-          "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.16.0/BrewLog.ipa",
-          "size": 12940433,
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -114,11 +114,11 @@
           "NSLocalNetworkUsageDescription": "BrewLog connects to your espresso machine (GaggiMate) in your Wi-Fi to record pressure and temperature and to start shots."
         }
       },
-      "version": "2.23.0",
-      "versionDate": "2026-12-07T12:42:42Z",
-      "versionDescription": "• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together",
-      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.23.0/BrewLog.ipa",
-      "size": 13126495
+      "version": "2.24.0",
+      "versionDate": "2026-12-09T17:58:01Z",
+      "versionDescription": "• Live Activity: the brew timer now also runs in the Dynamic Island while brewing (left), with the weight on the right; the small island shows the timer too",
+      "downloadURL": "https://github.com/proelio57/BrewLog/releases/download/v2.24.0/BrewLog.ipa",
+      "size": 13127870
     }
   ],
   "news": []
