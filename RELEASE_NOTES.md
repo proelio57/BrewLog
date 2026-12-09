@@ -3,10 +3,10 @@
      subjects. Write a line under every platform it applies to: a line that is the same for several platforms is
      shown once ("iOS & Android", "All platforms"), so identical lines are never repeated. -->
 iOS
-• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together
+• Live Activity: the brew timer now also runs in the Dynamic Island while brewing (left), with the weight on the right; the small island shows the timer too
 
 Android
-• Choosing beans (Brew tab, a brew's details): the beans are listed under their roaster, and only the bean's name is shown, so name and roaster no longer run together
+• Brew notification: the brew timer counts every second by itself
 
 Web
 • No changes in this release

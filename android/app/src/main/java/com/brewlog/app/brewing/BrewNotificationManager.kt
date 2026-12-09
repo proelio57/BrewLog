@@ -9,7 +9,6 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.brewlog.app.BrewConfig
 import com.brewlog.app.MainActivity
-import com.brewlog.app.domain.mmss
 
 /**
  * Ongoing notification for active brew sessions.
@@ -47,12 +46,16 @@ object BrewNotificationManager {
         val currentStep = snapshot.currentStepIndex?.let { config.recipe.steps.getOrNull(it) }
         val stepTitle = currentStep?.headline ?: "Brewing"
         val weightText = if (snapshot.usesScale) " · ${(if (snapshot.phase == BrewPhase.PREPARING || snapshot.phase == BrewPhase.DOSING) snapshot.weight else maxOf(snapshot.weight, 0.0)).toInt()} g" else ""
-        val content = "${snapshot.elapsed.mmss()} · $stepTitle$weightText"
+        val content = "$stepTitle$weightText"
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(config.recipe.name)
             .setContentText(content)
+            // The system ticks the brew timer itself, so it runs every second even between updates.
+            .setUsesChronometer(true)
+            .setShowWhen(true)
+            .setWhen(System.currentTimeMillis() - (snapshot.elapsed * 1000).toLong())
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(pendingIntent)
