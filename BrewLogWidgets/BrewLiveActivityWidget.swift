@@ -50,17 +50,25 @@ struct BrewLiveActivityWidget: Widget {
                     .padding(.horizontal, 4)
                 }
             } compactLeading: {
-                Image(systemName: state.stepSymbol).foregroundStyle(brand)
-            } compactTrailing: {
-                if let weight = state.weight, state.finishedAt == nil {
-                    Text("\(Int(weight)) g").monospacedDigit().foregroundStyle(brand)
-                } else {
+                // Timer on the left, weight (or the step symbol without a scale) on the right.
+                HStack(spacing: 4) {
+                    Image(systemName: state.stepSymbol).foregroundStyle(brand)
                     BrewTimer(state: state)
-                        .frame(maxWidth: 48)
+                        .frame(maxWidth: 42)
                         .foregroundStyle(brand)
                 }
+            } compactTrailing: {
+                if let weight = state.weight {
+                    Text("\(Int(weight)) g").monospacedDigit().foregroundStyle(brand)
+                } else {
+                    Image(systemName: "timer").foregroundStyle(brand)
+                }
             } minimal: {
-                Image(systemName: state.stepSymbol).foregroundStyle(brand)
+                BrewTimer(state: state)
+                    .font(.caption2.weight(.semibold))
+                    .frame(maxWidth: 32)
+                    .minimumScaleFactor(0.6)
+                    .foregroundStyle(brand)
             }
             .keylineTint(brand)
         }
